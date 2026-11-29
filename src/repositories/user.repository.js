@@ -1,24 +1,28 @@
-const { Op } = require('sequelize');
 const { User } = require('../models');
 
-class UserRepository {
-  async findBySchoolId(schoolId) {
-    // Hinahanap kahit user_id, school_id, o username para hindi na mag 401
-    return await User.findOne({
-      where: {
-        [Op.or]: [
-          { user_id: schoolId },
-          { school_id: schoolId },
-          { username: schoolId },
-          { id: schoolId }
-        ]
-      }
-    });
-  }
-
-  async findById(id) {
-    return await User.findByPk(id);
-  }
+function findBySchoolId(schoolId) {
+  return User.findOne({ where: { school_id: schoolId } });
 }
 
-module.exports = new UserRepository();
+// The ONLY query that reads the password hash: login needs it to compare.
+function findForLogin(schoolId) {
+  return User.scope('withPassword').findOne({ where: { school_id: schoolId } });
+}
+
+function findById(userId) {
+  return User.findByPk(userId);
+}
+
+function findAll() {
+  return User.findAll({ order: [['user_id', 'ASC']] });
+}
+
+function create(data) {
+  return User.create(data);
+}
+
+function update(user, changes) {
+  return user.update(changes);
+}
+
+module.exports = { findBySchoolId, findForLogin, findById, findAll, create, update };
