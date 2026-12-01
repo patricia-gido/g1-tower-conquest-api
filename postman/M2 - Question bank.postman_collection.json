@@ -1,0 +1,502 @@
+{
+  "info": {
+    "_postman_id": "a4276ee0-d285-4696-a86e-7cdcd16ecc9f",
+    "name": "M2 - Question bank",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60008119",
+    "_collection_link": "https://go.postman.co/collection/60008119-a4276ee0-d285-4696-a86e-7cdcd16ecc9f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "LOGIN",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"school_id\": \"2024-2002\", \"password\": \"password123\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/v1/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PAGING",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0ery}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets?page=2&limit=10",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "EMPTY SEARCH",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0ery}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets?q=zzzzzzwalangganito",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "zzzzzzwalangganito"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "BAD SORT",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0ery}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets?sort=hacker_column",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets"
+          ],
+          "query": [
+            {
+              "key": "sort",
+              "value": "hacker_column"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "INCLUDE",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0ery}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/1?include=questions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "1"
+          ],
+          "query": [
+            {
+              "key": "include",
+              "value": "questions"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CREATE A QUESTION",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0ery}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"prompt\": \"Ano ang capital ng Philippines?\",\r\n  \"choices\": [\r\n    { \"text\": \"Manila\", \"is_correct\": true },\r\n    { \"text\": \"Cebu\", \"is_correct\": false },\r\n    { \"text\": \"Davao\", \"is_correct\": false }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/2/questions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "2",
+            "questions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TWO CORRECT",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0ery}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"prompt\": \"Mali to dapat\",\r\n  \"choices\": [\r\n    { \"text\": \"A\", \"is_correct\": true },\r\n    { \"text\": \"B\", \"is_correct\": true },\r\n    { \"text\": \"C\", \"is_correct\": false }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/2/questions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "2",
+            "questions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PLAYER ADDS QUESTION",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_02ls}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/2/questions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "2",
+            "questions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "EDIT FROZEN SET",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0z9d}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Dapat mag-409 to\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GOOD UPLOAD",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0z9d}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "cover",
+              "type": "file",
+              "src": [
+                "GbWSRRM0T/erd.jpg"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/2/cover",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "2",
+            "cover"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "WRONG TYPE",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0z9d}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "cover",
+              "type": "file",
+              "src": [
+                "flQl8GQ9I/not-a-picture.txt"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/2/cover",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "2",
+            "cover"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TOO BIG",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0z9d}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "cover",
+              "type": "file",
+              "src": [
+                "flQl8GQ9I/not-a-picture.txt"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/v1/question-sets/2/cover",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "api",
+            "v1",
+            "question-sets",
+            "2",
+            "cover"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0ery",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_02ls",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0z9d",
+      "secret": true
+    }
+  ]
+}

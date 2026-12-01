@@ -1,4 +1,5 @@
 const repo = require('../repositories/question-set.repository');
+const { GameSession, GameSettings } = require('../models');
 
 function notFound() {
   const err = new Error('Question set not found');
@@ -11,6 +12,13 @@ function forbidden() {
   const err = new Error('Forbidden: you do not own this question set');
   err.status = 403;
   err.code = 'FORBIDDEN';
+  return err;
+}
+
+function frozen() {
+  const err = new Error('Question set is frozen: already used by a game');
+  err.status = 409;
+  err.code = 'QUESTION_SET_FROZEN';
   return err;
 }
 
@@ -29,16 +37,54 @@ function getHostId(user) {
   return 1;
 }
 
-async function create(data, user) {
-  const hostId = getHostId(user);
-  return repo.create({ title: data.title, subject: data.subject ?? null, is_public: data.is_public ?? false, host_id: hostId });
+// Step 3 - Frozen: pag nagamit na sa game, bawal na i-edit
+async function assertNotFrozen(setId) {
+  try {
+    const modelsToCheck = [];
+    if (GameSession) modelsToCheck.push(GameSession);
+    if (GameSettings) modelsToCheck.push(GameSettings);
+
+    for (const M of modelsToCheck) {
+      const attrs = Object.keys(M.getAttributes ? M.getAttributes() : {});
+      const col = attrs.find((a) => ['set_id', 'question_set_id', 'questionSetId'].includes(a));
+      if (!col) continue;
+      const found = await M.findOne({ where: { [col]: setId } });
+      if (found) throw frozen();
+    }
+  } catch (e) {
+    if (e.status === 409) throw e;
+    // Kung walang ganung column, hindi frozen - tuloy lang
+  }
 }
 
-async function list() { return repo.findAll(); }
+async function create(data, user) {
+  const hostId = getHostId(user);
+  return repo.create({
+    title: data.title,
+    subject: data.subject ?? null,
+    is_public: data.is_public ?? false,
+    host_id: hostId,
+  });
+}
 
-async function get(id) {
+// Step 2 - Lists: gamit na yung findAndCountAll
+// Step 3 - include=questions
+async function list(query = {}) {
+  const page = Number(query.page) || 1;
+  const limit = Number(query.limit) || 10;
+  const sort = query.sort || 'created_at';
+  const order = query.order || 'desc';
+  const search = query.search || '';
+  const includeQuestions = query.include === 'questions';
+  const { rows, count } = await repo.findAndCountAll({ page, limit, sort, order, search, includeQuestions });
+  return { rows, count, page, limit };
+}
+
+// Step 3 - include=questions: ?include=questions
+async function get(id, query = {}) {
   if (isUuid(id)) throw notFound();
-  const row = await repo.findById(id);
+  const includeQuestions = query.include === 'questions';
+  const row = await repo.findById(id, includeQuestions);
   if (!row) throw notFound();
   return row;
 }
@@ -48,6 +94,7 @@ async function update(id, data, user) {
   const existing = await repo.findById(id);
   if (!existing) throw notFound();
   if (existing.host_id !== getHostId(user)) throw forbidden();
+  await assertNotFrozen(id);
   const row = await repo.update(id, {
     ...(data.title !== undefined ? { title: data.title } : {}),
     ...(data.subject !== undefined ? { subject: data.subject } : {}),
@@ -62,6 +109,7 @@ async function remove(id, user) {
   const existing = await repo.findById(id);
   if (!existing) throw notFound();
   if (existing.host_id !== getHostId(user)) throw forbidden();
+  await assertNotFrozen(id);
   const ok = await repo.remove(id);
   if (!ok) throw notFound();
 }
