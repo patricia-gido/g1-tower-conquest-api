@@ -1,7 +1,11 @@
 const { body, param } = require('express-validator');
 
 const idParam = [
-  param('id').isInt({ min: 1 }).withMessage('id must be a positive integer'),
+  param('id').custom((v) => {
+    if (/^\d+$/.test(String(v))) return true;
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v))) return true;
+    throw new Error('id must be a positive integer or UUID');
+  }),
 ];
 
 const createRules = [

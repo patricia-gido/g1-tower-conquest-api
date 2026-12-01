@@ -1,6 +1,30 @@
 const repo = require('../repositories/results.repository');
 const gameInfo = require('../config/game-info');
 
+function rankPlayers(players) {
+  const completed = players
+    .filter((p) => p.completed)
+    .map((p) => ({ ...p }))
+    .sort((a, b) => b.score - a.score);
+
+  const incomplete = players
+    .filter((p) => !p.completed)
+    .map((p) => ({ ...p, rank: null }));
+
+  let lastScore = null;
+  let lastRank = 0;
+
+  completed.forEach((p, idx) => {
+    if (p.score !== lastScore) {
+      lastRank = idx + 1;
+      lastScore = p.score;
+    }
+    p.rank = lastRank;
+  });
+
+  return [...completed, ...incomplete];
+}
+
 async function listFinishedGames(since) {
   const rows = await repo.findFinishedGamePlayers(since);
   const map = new Map();
@@ -27,9 +51,10 @@ async function listFinishedGames(since) {
     });
   }
   for (const g of map.values()) {
-    g.players.sort((a,b) => b.score - a.score);
-    g.podium = g.players.slice(0,3).map((p,i) => ({
-      rank: i+1,
+    const ranked = rankPlayers(g.players);
+    g.players = ranked;
+    g.podium = ranked.slice(0, 3).map((p) => ({
+      rank: p.rank,
       school_id: p.school_id,
       nickname: p.nickname,
       score: p.score,
@@ -39,4 +64,4 @@ async function listFinishedGames(since) {
   return Array.from(map.values());
 }
 
-module.exports = { listFinishedGames };
+module.exports = { listFinishedGames, rankPlayers };

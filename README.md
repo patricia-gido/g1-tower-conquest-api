@@ -92,4 +92,4 @@ My implementation:
 GET /api/v1/results
 - Requires header: X-Hub-Key: dev-hub-key
 - Returns 1 row per player per finished game (ended_at IS NOT NULL)
-- Columns: session_code, started_at, ended_at, school_id, nickname, score, completed
+- Columns: session_code, started_at, ended_at, school_id, nickname, score, completedLive API: https://g1-tower-conquest-api.onrender.com/api/v1 

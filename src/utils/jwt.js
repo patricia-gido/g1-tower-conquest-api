@@ -1,0 +1,16 @@
+const jwt = require('jsonwebtoken');
+const env = require('../config/env');
+
+function sign(user) {
+  return jwt.sign(
+    { sub: String(user.user_id), role: user.role },
+    env.jwt.secret,
+    { algorithm: 'HS256', expiresIn: env.jwt.expiresIn }
+  );
+}
+
+function verify(token) {
+  return jwt.verify(token, env.jwt.secret, { algorithms: ['HS256'] });
+}
+
+module.exports = { sign, verify };
