@@ -8,6 +8,9 @@ module.exports = {
       { id: 4, user_id: 'host1', role: 'host', username: 'host1', school_id: '2024-2001', full_name: 'Sofia Ramos', email: 'sofia@gmail.com', created_at: new Date(), updated_at: new Date() },
       { id: 5, user_id: 'host2', role: 'host', username: 'host2', school_id: '2024-2002', full_name: 'Andrei Bautista', email: 'andrei@gmail.com', created_at: new Date(), updated_at: new Date() },
     ]);
+
+    // FIX H1: I-update yung sequence, para yung next register ay id=6, hindi id=1
+    await q.sequelize.query(`SELECT setval('users_id_seq', (SELECT MAX(id) FROM users))`);
   },
   async down(q) {
     await q.bulkDelete('users', null, {});

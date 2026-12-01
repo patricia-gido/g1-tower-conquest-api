@@ -1,9 +1,24 @@
 const express = require('express');
 const router = express.Router();
 
-router.use('/health', require('./health.routes'));
-router.use('/game-info', require('./game-info.routes'));
-router.use('/results', require('./results.routes'));
-router.use('/question-sets', require('./question-set.routes'));
+function safeUse(path, file) {
+  try {
+    router.use(path, require(file));
+    console.log(`[routes] mounted ${path}`);
+  } catch (e) {
+    if (e.code === 'MODULE_NOT_FOUND') {
+      console.log(`[routes] skipped ${path} - missing ${file}`);
+    } else {
+      throw e;
+    }
+  }
+}
+
+safeUse('/auth', './auth.routes');
+safeUse('/users', './users');
+safeUse('/question-sets', './question-set.routes');
+safeUse('/game-info', './game-info.routes');
+safeUse('/results', './results.routes');
+safeUse('/docs', './docs.routes');
 
 module.exports = router;

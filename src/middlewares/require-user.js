@@ -1,39 +1,19 @@
-const USERS = {
-  user1: { id: 1, user_id: 'user1', role: 'player' },
-  user2: { id: 2, user_id: 'user2', role: 'player' },
-  user3: { id: 3, user_id: 'user3', role: 'player' },
-  host1: { id: 4, user_id: 'host1', role: 'host' },
-  host2: { id: 5, user_id: 'host2', role: 'host' },
-};
+const jwt = require('jsonwebtoken');
+const env = require('../config/env');
 
-module.exports = (...allowedRoles) => {
-  return (req, res, next) => {
-    const demoUser = req.get('X-Demo-User') || req.get('x-demo-user');
-
-    if (!demoUser) {
-      return res.status(401).json({
-        code: 'AUTH_REQUIRED',
-        message: 'Say who you are first: send the X-Demo-User header.'
-      });
+module.exports = (...roles) => (req, res, next) => {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith('Bearer ')) {
+    return res.status(401).json({ error: { code: 'INVALID_TOKEN', message: 'Missing token' } });
+  }
+  try {
+    const payload = jwt.verify(header.slice(7), env.jwt.secret);
+    req.user = payload;
+    if (roles.length && !roles.includes(payload.role)) {
+      return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Forbidden' } });
     }
-
-    const user = USERS[demoUser];
-    if (!user) {
-      return res.status(401).json({
-        code: 'AUTH_REQUIRED',
-        message: 'Unknown demo user.'
-      });
-    }
-
-    req.user = user;
-
-    if (allowedRoles.length > 0 && !allowedRoles.includes(user.role)) {
-      return res.status(403).json({
-        code: 'FORBIDDEN',
-        message: 'This account may not do this.'
-      });
-    }
-
     next();
-  };
+  } catch {
+    return res.status(401).json({ error: { code: 'INVALID_TOKEN', message: 'This token is not valid. Log in again.' } });
+  }
 };

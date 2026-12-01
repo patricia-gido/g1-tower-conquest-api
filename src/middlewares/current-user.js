@@ -1,40 +1,31 @@
+const token = require('../security/token');
 const userRepository = require('../repositories/user.repository');
+const { unauthorized } = require('../errors/app-error');
 
-const currentUser = async (req, res, next) => {
-  try {
-    // FIX: Basahin both HUB_API_KEY at HUB_KEY
-    const hubKey = process.env.HUB_API_KEY || process.env.HUB_KEY || 'dev-hub-key';
-    const requestHubKey = req.get('X-Hub-Key') || req.get('x-hub-key');
-
-    if (requestHubKey && requestHubKey !== hubKey) {
-      return res.status(401).json({ message: 'Invalid Hub Key' });
-    }
-
-    const schoolId = req.get('X-Demo-User') || req.get('x-demo-user');
-    
-    if (!schoolId) {
-      req.user = null;
-      return next();
-    }
-
-    const user = await userRepository.findBySchoolId(schoolId);
-    
-    if (user) {
-      req.user = {
-        id: user.id,
-        user_id: user.user_id,
-        school_id: user.school_id || user.user_id,
-        role: user.role,
-        username: user.username
-      };
-    } else {
-      req.user = null;
-    }
-
-    next();
-  } catch (err) {
-    next(err);
+async function currentUser(req, res, next) {
+  const header = req.get('Authorization');
+  if (!header) {
+    req.user = null;
+    return next();
   }
-};
+  const [scheme, value] = header.split(' ');
+  if (scheme !== 'Bearer' || !value) {
+    throw unauthorized('Send the header as: Authorization: Bearer <token>.', 'INVALID_TOKEN');
+  }
+  let payload;
+  try {
+    payload = token.verify(value);
+  } catch (error) {
+    const message = error.name === 'TokenExpiredError' ? 'Your login has expired. Log in again.' : 'This token is not valid. Log in again.';
+    throw unauthorized(message, 'INVALID_TOKEN');
+  }
+  // WALANG Number() dito - UUID yan, string lang!
+  const id = payload.sub || payload.user_id;
+  const account = await userRepository.findById(id);
+  if (!account) throw unauthorized('This account no longer exists.', 'INVALID_TOKEN');
+  req.account = account;
+  req.user = { user_id: account.user_id, school_id: account.school_id, role: account.role, sub: String(account.user_id) };
+  return next();
+}
 
 module.exports = currentUser;

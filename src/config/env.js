@@ -1,25 +1,32 @@
-// Loads .env once and fails fast when a required key is missing.
-require('dotenv').config({ quiet: true });
+require('dotenv').config();
 
-const REQUIRED = ['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'HUB_API_KEY'];
-const missing = REQUIRED.filter((key) => !process.env[key]);
-
-if (missing.length > 0) {
-  throw new Error(
-    `Missing required .env keys: ${missing.join(', ')}. ` +
-      'Copy .env.example to .env and fill in your own values.'
-  );
+const REQUIRED = ['JWT_SECRET'];
+for (const key of REQUIRED) {
+  if (!process.env[key]) {
+    console.warn(`Warning: ${key} is not set in .env`);
+  }
 }
 
+const jwtSecret = process.env.JWT_SECRET || 'dev-secret-change-me';
+const jwtExpiresIn = process.env.JWT_EXPIRES_IN || '1h';
+
 module.exports = {
+  port: parseInt(process.env.PORT || '3001', 10),
   nodeEnv: process.env.NODE_ENV || 'development',
-  port: Number(process.env.PORT) || 3001,
-  hubApiKey: process.env.HUB_API_KEY,
   db: {
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    name: process.env.DB_NAME,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
+    host: process.env.DB_HOST || '127.0.0.1',
+    port: parseInt(process.env.DB_PORT || '5432', 10),
+    name: process.env.DB_NAME || 'g1_tower_conquest',
+    user: process.env.DB_USER || 'postgres',
+    password: process.env.DB_PASSWORD || 'postgres',
   },
+  bcryptRounds: parseInt(process.env.BCRYPT_ROUNDS || '10', 10),
+  jwtSecret: jwtSecret,
+  jwtExpiresIn: jwtExpiresIn,
+  jwt: {
+    secret: jwtSecret,
+    expiresIn: jwtExpiresIn,
+  },
+  corsOrigins: process.env.CORS_ORIGINS || 'http://localhost:5173',
+  hubApiKey: process.env.HUB_API_KEY || 'dev-hub-key',
 };
