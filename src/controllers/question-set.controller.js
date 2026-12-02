@@ -2,6 +2,7 @@ const service = require('../services/question-set.service');
 const { envelope } = require('../utils/paginate');
 
 function handleError(err, res) {
+  console.error('LIST ERROR:', err);
   if (err.status === 404) {
     return res.status(404).json({ code: err.code || 'NOT_FOUND', message: err.message });
   }
