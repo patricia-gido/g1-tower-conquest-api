@@ -13,6 +13,9 @@ const jwtExpiresIn = process.env.JWT_EXPIRES_IN || '1h';
 module.exports = {
   port: parseInt(process.env.PORT || '3001', 10),
   nodeEnv: process.env.NODE_ENV || 'development',
+  // Step 2 - M4: DATABASE_URL takes over when set
+  databaseUrl: process.env.DATABASE_URL || null,
+  dbSsl: process.env.DB_SSL === 'true',
   db: {
     host: process.env.DB_HOST || '127.0.0.1',
     port: parseInt(process.env.DB_PORT || '5432', 10),
@@ -27,6 +30,10 @@ module.exports = {
     secret: jwtSecret,
     expiresIn: jwtExpiresIn,
   },
-  corsOrigins: process.env.CORS_ORIGINS || 'http://localhost:5173',
+  // Step 1 fix: gawing array para gumana yung .includes() sa app.js
+  corsOrigins: (process.env.CORS_ORIGINS || 'http://localhost:5173')
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean),
   hubApiKey: process.env.HUB_API_KEY || 'dev-hub-key',
 };
