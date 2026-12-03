@@ -49,3 +49,20 @@
 | is_public | BOOLEAN | Public or private |
 | owner_id | UUID | FK to users |
 | created_at | TIMESTAMP | Created time |
+
+### questions
+| Column | Type | Notes |
+| --- | --- | --- |
+| question_id | INTEGER PK | Auto-increment |
+| set_id | INTEGER FK | References question_sets.set_id |
+| prompt | STRING(1000) | Question text |
+| position | INTEGER | Order in set |
+
+### choices
+| Column | Type | Notes |
+| --- | --- | --- |
+| choice_id | INTEGER PK | Auto-increment |
+| question_id | INTEGER FK | References questions.question_id |
+| text | STRING(500) | Choice text |
+| is_correct | BOOLEAN | True if correct answer |
+| position | INTEGER | Order |
