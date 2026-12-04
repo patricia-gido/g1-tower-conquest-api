@@ -9,8 +9,12 @@ module.exports = (...roles) => (req, res, next) => {
   try {
     const payload = jwt.verify(header.slice(7), env.jwt.secret);
     req.user = payload;
-    if (roles.length && !roles.includes(payload.role)) {
-      return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Forbidden' } });
+    if (roles.length) {
+      const userRole = String(payload.role || '').toLowerCase();
+      const allowed = roles.map(r => String(r).toLowerCase());
+      if (!allowed.includes(userRole)) {
+        return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Forbidden' } });
+      }
     }
     next();
   } catch {

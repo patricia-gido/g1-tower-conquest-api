@@ -19,6 +19,7 @@ safeUse('/users', './users');
 safeUse('/question-sets', './question-set.routes');
 safeUse('/game-info', './game-info.routes');
 safeUse('/results', './results.routes');
+safeUse('/sessions', './session.routes');
 safeUse('/docs', './docs.routes');
 
 module.exports = router;
