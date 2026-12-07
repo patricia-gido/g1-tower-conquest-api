@@ -1,9 +1,6 @@
 const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const { sequelize } = require('../models');
-
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
-const JWT_EXPIRES = process.env.JWT_EXPIRES_IN || '7d';
+const userRepo = require('../repositories/user.repository');
+const { sign, verify } = require('../utils/jwt');
 
 function err(status, code, message) {
   const e = new Error(message);
@@ -12,70 +9,97 @@ function err(status, code, message) {
   return e;
 }
 
-// AYOS NA TO - yung id dito ay yung NUMERIC id sa DB: 1, 2, 3
-// HINDI school_id na "HOST001" o "PLAYER001"
-function signToken(user) {
-  return jwt.sign(
-    {
-      id: user.id, // <-- ETO! Numeric DB id! Hindi school_id!
-      school_id: user.school_id, // pwede mo pa rin isama for display, pero hindi to yung gagamitin sa getUserId
-      role: user.role || 'PLAYER',
-    },
-    JWT_SECRET,
-    { expiresIn: JWT_EXPIRES }
-  );
+function sanitize(user) {
+  if (!user) return null;
+  const u = user.toJSON ? user.toJSON() : user;
+  const { password_hash, password, ...rest } = u;
+  return {
+    ...rest,
+    name: rest.full_name || rest.username,
+    full_name: rest.full_name,
+  };
+}
+
+function isWeakPassword(password) {
+  if (!password || password.length < 8 || password.length > 72) return true;
+  if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) return true;
+  return false;
 }
 
 async function register(data) {
-  const { school_id, password, name, role } = data;
-  if (!school_id || !password) throw err(400, 'VALIDATION_ERROR', 'school_id and password are required');
+  const { school_id, email } = data || {};
+  const fullName = data.full_name || data.name || school_id;
+  const password = data.password;
+  const username = data.username || fullName || school_id;
 
-  const [existing] = await sequelize.query(
-    `SELECT id FROM users WHERE school_id = $1 LIMIT 1`,
-    { bind: [school_id] }
-  );
-  if (existing[0]) throw err(409, 'USER_EXISTS', 'User already exists');
+  if (!school_id || !password) throw err(400, 'VALIDATION_ERROR', 'school_id and password are required');
+  if (isWeakPassword(password)) throw err(400, 'VALIDATION_ERROR', 'Password must be at least 8 characters with letter and number');
+
+  const existing = await userRepo.findBySchoolId(school_id);
+  if (existing) throw err(409, 'USER_EXISTS', 'User already exists');
 
   const hash = await bcrypt.hash(password, 10);
 
-  const [rows] = await sequelize.query(
-    `INSERT INTO users (school_id, password_hash, name, role, created_at, updated_at) VALUES ($1,$2,$3,$4,NOW(),NOW()) RETURNING id, school_id, name, role`,
-    { bind: [school_id, hash, name || school_id, role || 'PLAYER'] }
-  );
+  // Laging PLAYER kahit ADMIN yung hiningi!
+  const created = await userRepo.create({
+    user_id: school_id,
+    username,
+    school_id,
+    full_name: fullName,
+    email: email || null,
+    password_hash: hash,
+    role: 'PLAYER',
+  });
 
-  const user = rows[0];
-  const token = signToken(user);
-
-  return {
-    user: { id: user.id, school_id: user.school_id, name: user.name, role: user.role },
-    token,
-  };
+  const user = sanitize(created);
+  const token = sign({ user_id: user.user_id || school_id, role: 'PLAYER' });
+  return { user, token };
 }
 
-async function login(data) {
-  const { school_id, password } = data;
+async function login(schoolIdOrData, passwordArg) {
+  let school_id;
+  let password;
+  if (typeof schoolIdOrData === 'object' && schoolIdOrData !== null) {
+    school_id = schoolIdOrData.school_id;
+    password = schoolIdOrData.password;
+  } else {
+    school_id = schoolIdOrData;
+    password = passwordArg;
+  }
+
   if (!school_id || !password) throw err(400, 'VALIDATION_ERROR', 'school_id and password are required');
 
-  const [rows] = await sequelize.query(
-    `SELECT * FROM users WHERE school_id = $1 LIMIT 1`,
-    { bind: [school_id] }
-  );
-  const user = rows[0];
+  const user = await userRepo.findForLogin(school_id);
   if (!user) throw err(401, 'INVALID_CREDENTIALS', 'Invalid school_id or password');
 
-  const ok = await bcrypt.compare(password, user.password_hash);
+  const raw = user.toJSON ? user.toJSON() : user;
+  const ok = await bcrypt.compare(password, raw.password_hash || '');
   if (!ok) throw err(401, 'INVALID_CREDENTIALS', 'Invalid school_id or password');
 
-  const token = signToken(user);
+  const clean = sanitize(raw);
+  const token = sign({ user_id: raw.user_id || raw.school_id, role: raw.role || 'PLAYER' });
+  return { user: clean, token };
+}
 
-  return {
-    user: { id: user.id, school_id: user.school_id, name: user.name, role: user.role },
-    token,
-  };
+async function me(userId) {
+  if (!userId) return null;
+  const user = await userRepo.findById(userId);
+  if (!user) return null;
+  return sanitize(user);
+}
+
+async function getMe(userId) {
+  const user = await me(userId);
+  if (!user) throw err(401, 'UNAUTHORIZED', 'User not found');
+  return { user };
 }
 
 function verifyToken(token) {
-  return jwt.verify(token, JWT_SECRET);
+  return verify(token);
 }
 
-module.exports = { register, login, verifyToken, signToken };
+function signToken(user) {
+  return sign(user);
+}
+
+module.exports = { register, login, verifyToken, signToken, getMe, me };
