@@ -1,45 +1,48 @@
 const authService = require('../services/auth.service');
-const { validateRegister, validateLogin } = require('../validators/auth.validator');
 
-module.exports = {
-  async register(req, res, next) {
-    try {
-      const errors = validateRegister(req.body);
-      if (errors.length > 0) {
-        const err = new Error(errors.join(', '));
-        err.status = 400;
-        err.code = 'VALIDATION_ERROR';
-        throw err;
-      }
-      const user = await authService.register(req.body);
-      res.status(201).json({ user });
-    } catch (err) {
-      next(err);
-    }
-  },
+async function register(req, res, next) {
+  try {
+    const result = await authService.register(req.body);
+    return res.status(201).json(result);
+  } catch (e) {
+    return next(e);
+  }
+}
 
-  async login(req, res, next) {
-    try {
-      const errors = validateLogin(req.body);
-      if (errors.length > 0) {
-        const err = new Error(errors.join(', '));
-        err.status = 400;
-        err.code = 'VALIDATION_ERROR';
-        throw err;
-      }
-      const result = await authService.login(req.body.school_id, req.body.password);
-      res.status(200).json(result);
-    } catch (err) {
-      next(err);
-    }
-  },
+async function login(req, res, next) {
+  try {
+    const result = await authService.login(req.body);
+    return res.json(result);
+  } catch (e) {
+    return next(e);
+  }
+}
 
-  async me(req, res, next) {
-    try {
-      const user = await authService.me(req.user.sub);
-      res.status(200).json({ user });
-    } catch (err) {
-      next(err);
-    }
-  },
-};
+// ETO YUNG NAWAWALA KANINA - YUNG PANG-GET /me!
+// Kaya nag-crash yung auth.routes.js:9 mo!
+async function me(req, res, next) {
+  try {
+    // FIXED: Yung token mo, sub lang yung meron, hindi id o user_id!
+    // Kaya undefined yung userId dati, kaya nag-401!
+    const userId = req.user?.id ?? req.user?.user_id ?? req.user?.sub;
+    const result = await authService.getMe(userId);
+    return res.json(result);
+  } catch (e) {
+    return next(e);
+  }
+}
+
+// Alias lang para kahit anong pangalan yung gamitin ng routes mo, gumana pa rin
+async function profile(req, res, next) {
+  return me(req, res, next);
+}
+
+async function getMe(req, res, next) {
+  return me(req, res, next);
+}
+
+async function getProfile(req, res, next) {
+  return me(req, res, next);
+}
+
+module.exports = { register, login, me, profile, getMe, getProfile };

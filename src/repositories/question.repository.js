@@ -9,9 +9,14 @@ async function create(setId, data) {
     // Server sets position: bilang ng existing questions = next position
     const count = await Question.count({ where: { set_id: setId }, transaction: t });
     const q = await Question.create(
-      { set_id: setId, prompt: data.prompt, position: count },
+      {
+        set_id: setId,
+        prompt: data.prompt,
+        position: count,
+      },
       { transaction: t }
     );
+
     // Server sets choice positions: 0,1,2,3 base sa order ng array
     const choices = (data.choices || []).map((c, i) => ({
       question_id: q.question_id,
@@ -29,7 +34,10 @@ async function findAndCountAll(setId, { page = 1, limit = 10, sort = 'created_at
   if (search) where.prompt = { [Op.iLike]: `%${search}%` };
   const { offset } = toOffset({ page, limit });
   return Question.findAndCountAll({
-    where, order: [[sort, order]], limit, offset,
+    where,
+    order: [[sort, order]],
+    limit,
+    offset,
     include: includeChoices,
   });
 }
@@ -45,10 +53,14 @@ async function update(id, data) {
     if (data.prompt !== undefined) row.prompt = data.prompt;
     // Hindi na pwede baguhin position via update - server lang
     await row.save({ transaction: t });
+
     if (data.choices !== undefined) {
       await Choice.destroy({ where: { question_id: id }, transaction: t });
       const choices = data.choices.map((c, i) => ({
-        question_id: id, text: c.text, is_correct: c.is_correct, position: i,
+        question_id: id,
+        text: c.text,
+        is_correct: c.is_correct,
+        position: i,
       }));
       await Choice.bulkCreate(choices, { transaction: t });
     }

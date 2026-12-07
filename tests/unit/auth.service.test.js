@@ -13,9 +13,9 @@ test('register creates PLAYER even when role ADMIN is requested', async () => {
   userRepo.create.mockImplementation(async (d) => ({ ...d, role: 'PLAYER' }));
   const out = await service.register({ school_id: 'S1', full_name: 'Ana', email: 'a@x.com', password: 'Password123', username: 'ana' });
   expect(userRepo.create.mock.calls[0][0].role).toBe('PLAYER');
-  expect(out.password_hash).toBeUndefined();
-  expect(out.password).toBeUndefined();
-  expect(out.role).toBe('PLAYER');
+  expect(out.user.password_hash).toBeUndefined();
+  expect(out.user.password).toBeUndefined();
+  expect(out.user.role).toBe('PLAYER');
 });
 
 test('register rejects duplicate school_id with 409', async () => {
