@@ -13,7 +13,7 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 ## M1 · Accounts, passwords and tokens
 
 ## M2 · The question bank
-Sa M2 natutunan ko yung pagination N+1 at eager loading, at transactions na all-or-nothing. Yung pinaka-nahirapan ako, yung upload walang laman yung fixtures ko kaya gumawa ako gamit si Node at fsutil, at nag-expire yung token ko kaya nag-login ako ulit. Naayos ko pareho, ni-rename ko yung Postman ko to M2 - Question bank, at pumasa lahat ng tests kasama yung good upload (200), wrong type (400), at too big (413).
+
 
 ## M3 · Gameplay
 

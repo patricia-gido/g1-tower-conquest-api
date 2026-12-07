@@ -1,13 +1,11 @@
-# Week 15 kit: starter OpenAPI document. The Hub Contract and account endpoints are written for you.
-# Replace every CHANGE_ME, then add one entry under paths for EVERY endpoint of your game
-# (the check needs at least 15 operations, each with a summary and its responses).
 openapi: 3.0.3
 info:
-  title: CHANGE_ME Your Game API
+  title: Tower Conquest API
   version: 1.0.0
   description: >
-    CHANGE_ME: one paragraph about your game. Implements Hub Contract v1.3. Every error answers { "error": { "code",
-    "message" } }.
+    Tower Conquest is a classroom quiz battle game where players climb towers by
+    answering questions correctly. Implements Hub Contract v1.3. Every error
+    answers { "error": { "code", "message" } }.
 
 
     Log in with POST /auth/login, then click Authorize and paste the token.
@@ -171,13 +169,14 @@ paths:
           content:
             application/json:
               example:
-                slug: your-game-slug
-                name: Your Game
-                team: Your group (3-1)
-                developer: your-github-username
-                description: One sentence.
+                slug: g1-tower-conquest-api
+                name: Tower Conquest
+                team: G1
+                developer: patricia-gido
+                description: "My build for Bibliopolis: Tower Conquest, a tactical multiplayer
+                  quiz game for CS 313"
                 min_players: 2
-                max_players: 60
+                max_players: 4
                 version: 1.0.0
   /results:
     get:
@@ -206,7 +205,8 @@ paths:
       tags:
         - Accounts
       summary: Create a PLAYER account
-      description: A role in the body is ignored. Admins promote hosts with PATCH /users/{id}/role.
+      description: A role in the body is ignored. Admins promote hosts with PATCH
+        /users/{id}/role.
       requestBody:
         required: true
         content:
@@ -312,3 +312,131 @@ paths:
                     $ref: "#/components/schemas/User"
         "401":
           $ref: "#/components/responses/Unauthorized"
+  /users:
+    get:
+      tags:
+        - Users
+      summary: List all users
+      security: &a1
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Users listed
+        "401": &a2
+          $ref: "#/components/responses/Unauthorized"
+        "403": &a3
+          $ref: "#/components/responses/Forbidden"
+  /users/{id}/role:
+    patch:
+      tags:
+        - Users
+      summary: Promote or demote a user
+      security: *a1
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User role updated
+        "400": &a4
+          $ref: "#/components/responses/BadRequest"
+        "401": *a2
+        "403": *a3
+        "404": &a5
+          $ref: "#/components/responses/NotFound"
+  /question-sets:
+    get:
+      tags:
+        - Question Sets
+      summary: List question sets
+      security: *a1
+      responses:
+        "200":
+          description: Question sets listed
+        "401": *a2
+    post:
+      tags:
+        - Question Sets
+      summary: Create a question set
+      security: *a1
+      responses:
+        "201":
+          description: Question set created
+        "400": *a4
+        "401": *a2
+        "403": *a3
+  /question-sets/{id}:
+    get:
+      tags:
+        - Question Sets
+      summary: Get one question set
+      security: *a1
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Question set found
+        "404": *a5
+    patch:
+      tags:
+        - Question Sets
+      summary: Update a question set
+      security: *a1
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Question set updated
+        "400": *a4
+        "401": *a2
+        "403": *a3
+        "404": *a5
+    delete:
+      tags:
+        - Question Sets
+      summary: Delete a question set
+      security: *a1
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Question set deleted
+        "401": *a2
+        "403": *a3
+        "404": *a5
+  /sessions:
+    post:
+      tags:
+        - Sessions
+      summary: Create a game session
+      security: *a1
+      responses:
+        "201":
+          description: Game session created
+        "400": *a4
+        "401": *a2
+        "403": *a3
+    get:
+      tags:
+        - Sessions
+      summary: List sessions
+      security: *a1
+      responses:
+        "200":
+          description: Sessions listed
+        "401": *a2
