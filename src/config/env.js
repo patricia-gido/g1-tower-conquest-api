@@ -19,7 +19,10 @@ module.exports = {
   db: {
     host: process.env.DB_HOST || '127.0.0.1',
     port: parseInt(process.env.DB_PORT || '5432', 10),
-    name: process.env.DB_NAME || 'g1_tower_conquest',
+    // M4: use <DB_NAME>_test when NODE_ENV=test so tests never touch real DB
+    name: process.env.NODE_ENV === 'test'
+      ? `${process.env.DB_NAME || 'g1_tower_conquest'}_test`
+      : (process.env.DB_NAME || 'g1_tower_conquest'),
     user: process.env.DB_USER || 'postgres',
     password: process.env.DB_PASSWORD || 'postgres',
   },

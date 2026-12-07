@@ -16,7 +16,8 @@
     "db:reset": "node scripts/db-wipe.js && sequelize-cli db:migrate && sequelize-cli db:seed:all",
     "db:check": "node scripts/db-check.js",
     "check": "node scripts/ci-check.js",
-    "test": "jest --coverage"
+    "test": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage"
   },
   "engines": {
     "node": ">=22"
@@ -48,5 +49,10 @@
   },
   "allowScripts": {
     "bcrypt@6.0.0": true
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "globalSetup": "./tests/setup/global-setup.js",
+    "collectCoverageFrom": ["src/**/*.js", "src/server.js"]
   }
 }
