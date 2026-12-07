@@ -1,37 +1,34 @@
-const { body, param } = require('express-validator');
+const { body, param, query } = require('express-validator');
 
-const setIdParam = [
-  param('setId').isInt({ min: 1 }).withMessage('setId must be a positive integer'),
-];
 const idParam = [
-  param('id').isInt({ min: 1 }).withMessage('id must be a positive integer'),
-];
-const createRules = [
-  ...setIdParam,
-  body('text').optional().trim().isString().notEmpty().withMessage('text is required'),
-  body('prompt').optional().trim().isString(),
-  body().custom((v) => {
-    if (!v.text && !v.prompt) throw new Error('text or prompt is required');
-    return true;
-  }),
-  body('position').optional().isInt({ min: 1 }).withMessage('position must be positive integer'),
-  body('base_points').optional().isInt({ min: 0 }).withMessage('base_points must be integer'),
-  body('time_limit_ms').optional().isInt({ min: 1000 }).withMessage('time_limit_ms must be integer'),
-  body('choices').isArray({ min: 2 }).withMessage('choices must be array with at least 2 items'),
-  body('choices.*.text').trim().notEmpty().withMessage('each choice needs text'),
-  body('choices.*.is_correct').isBoolean().withMessage('each choice needs is_correct boolean'),
-];
-const updateRules = [
-  ...setIdParam, ...idParam,
-  body().custom((v) => {
-    if (!v || Object.keys(v).length === 0) throw new Error('At least one field is required');
-    return true;
-  }),
-  body('text').optional().trim().isString().notEmpty(),
-  body('position').optional().isInt({ min: 1 }),
-  body('base_points').optional().isInt({ min: 0 }),
-  body('time_limit_ms').optional().isInt({ min: 1000 }),
-  body('choices').optional().isArray({ min: 2 }),
+  param('id').isInt({ min: 1 }).withMessage('Invalid question id'),
 ];
 
-module.exports = { setIdParam, idParam, createRules, updateRules };
+const listRules = [
+  param('setId').optional().isInt({ min: 1 }).withMessage('Invalid set id'),
+  query('page').optional().isInt({ min: 1 }).withMessage('Invalid page'),
+  query('limit').optional().isInt({ min: 1, max: 100 }).withMessage('Invalid limit'),
+];
+
+const createRules = [
+  body('prompt').optional().isString().trim().notEmpty().withMessage('Prompt is required'),
+  body('text').optional().isString().trim().notEmpty().withMessage('Text is required'),
+  body('choices').optional().isArray().withMessage('Choices must be an array'),
+  body('choices.*.text').optional().isString().withMessage('Choice text must be a string'),
+  body('choices.*.is_correct').optional().isBoolean().withMessage('is_correct must be boolean'),
+];
+
+const updateRules = [
+  body('prompt').optional().isString().trim().notEmpty().withMessage('Prompt is required'),
+  body('text').optional().isString().trim().notEmpty().withMessage('Text is required'),
+  body('choices').optional().isArray().withMessage('Choices must be an array'),
+  body('choices.*.text').optional().isString().withMessage('Choice text must be a string'),
+  body('choices.*.is_correct').optional().isBoolean().withMessage('is_correct must be boolean'),
+];
+
+module.exports = {
+  idParam,
+  listRules,
+  createRules,
+  updateRules,
+};

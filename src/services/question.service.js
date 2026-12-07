@@ -27,59 +27,51 @@ async function checkOwner(setId, user) {
 
 async function create(setId, data, user) {
   await checkOwner(setId, user);
-  const text = data.text || data.prompt;
-  const position = data.position ?? ((await repo.maxPosition(setId)) + 1);
-  const q = await repo.createQuestion(setId, {
-    position,
-    prompt: text,
-    text: text,
-    base_points: data.base_points ?? 1000,
-    time_limit_ms: data.time_limit_ms ?? 20000,
+  const created = await repo.create(setId, {
+    prompt: data.prompt || data.text,
+    choices: data.choices || [],
   });
-  const choices = [];
-  for (let idx = 0; idx < data.choices.length; idx++) {
-    choices.push(await repo.createChoice(q.question_id, data.choices[idx], idx));
-  }
-  return { ...q, choices };
+  return created;
 }
 
-async function list(setId) {
+async function list(setId, q = {}) {
   const set = await setRepo.findById(setId);
   if (!set) throw err(404, 'QUESTION_SET_NOT_FOUND', 'Question set not found');
-  const qs = await repo.findBySet(setId);
-  const out = [];
-  for (const q of qs) out.push({ ...q, choices: await repo.findChoices(q.question_id) });
-  return out;
+  const { rows, count } = await repo.findAndCountAll(setId, q);
+  const page = Number(q.page) || 1;
+  const limit = Number(q.limit) || 10;
+  return { rows, count, page, limit };
 }
 
 async function get(setId, id) {
   const set = await setRepo.findById(setId);
   if (!set) throw err(404, 'QUESTION_SET_NOT_FOUND', 'Question set not found');
-  const q = await repo.findById(setId, id);
-  if (!q) throw err(404, 'QUESTION_NOT_FOUND', 'Question not found');
-  return { ...q, choices: await repo.findChoices(q.question_id) };
+  const q = await repo.findById(id);
+  if (!q || String(q.set_id) !== String(setId)) {
+    throw err(404, 'QUESTION_NOT_FOUND', 'Question not found');
+  }
+  return q;
 }
 
 async function update(setId, id, data, user) {
   await checkOwner(setId, user);
-  const existing = await repo.findById(setId, id);
-  if (!existing) throw err(404, 'QUESTION_NOT_FOUND', 'Question not found');
-  const q = await repo.update(id, {
-    position: data.position,
-    prompt: data.text || data.prompt,
-    text: data.text || data.prompt,
-    base_points: data.base_points,
-    time_limit_ms: data.time_limit_ms
+  const existing = await repo.findById(id);
+  if (!existing || String(existing.set_id) !== String(setId)) {
+    throw err(404, 'QUESTION_NOT_FOUND', 'Question not found');
+  }
+  const updated = await repo.update(id, {
+    prompt: data.prompt || data.text,
+    choices: data.choices,
   });
-  let choices = await repo.findChoices(id);
-  if (data.choices) choices = await repo.replaceChoices(id, data.choices);
-  return { ...q, choices };
+  return updated;
 }
 
 async function remove(setId, id, user) {
   await checkOwner(setId, user);
-  const existing = await repo.findById(setId, id);
-  if (!existing) throw err(404, 'QUESTION_NOT_FOUND', 'Question not found');
+  const existing = await repo.findById(id);
+  if (!existing || String(existing.set_id) !== String(setId)) {
+    throw err(404, 'QUESTION_NOT_FOUND', 'Question not found');
+  }
   await repo.remove(id);
 }
 

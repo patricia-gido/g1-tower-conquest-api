@@ -1,4 +1,5 @@
-const { body, param } = require('express-validator');
+const { body, param, query } = require('express-validator');
+const { pageRules, sortRules } = require('./list.validator');
 
 const idParam = [
   param('id').custom((v) => {
@@ -25,7 +26,6 @@ const createRules = [
 ];
 
 const updateRules = [
-  // FIX: Bawal empty {} - kailangan may at least 1 field
   body().custom((value, { req }) => {
     if (!req.body || Object.keys(req.body).length === 0) {
       throw new Error('At least one field is required to update');
@@ -47,4 +47,19 @@ const updateRules = [
     .isBoolean().withMessage('is_public must be a boolean'),
 ];
 
-module.exports = { idParam, createRules, updateRules };
+// Step 2 - Lists: pageRules + sortRules + optional search
+const listRules = [
+  ...pageRules,
+  ...sortRules(['title', 'subject', 'created_at', 'set_id']),
+  query('search').optional().trim().isString().withMessage('search must be a string').isLength({ max: 100 }).withMessage('search must be at most 100 characters'),
+  // Step 3 - include=questions
+  query('include').optional().isIn(['questions']).withMessage('include must be questions'),
+];
+
+// Step 3 - GET /question-sets/:id?include=questions
+const getRules = [
+  ...idParam,
+  query('include').optional().isIn(['questions']).withMessage('include must be questions'),
+];
+
+module.exports = { idParam, createRules, updateRules, listRules, getRules };

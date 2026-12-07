@@ -22,6 +22,10 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
       defaultValue: false,
     },
+    picture: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
   }, {
     tableName: 'question_sets',
     timestamps: true,
@@ -31,6 +35,7 @@ module.exports = (sequelize, DataTypes) => {
 
   QuestionSet.associate = (models) => {
     QuestionSet.belongsTo(models.User, { foreignKey: 'host_id', as: 'host' });
+    QuestionSet.hasMany(models.Question, { foreignKey: 'set_id', as: 'questions' });
   };
 
   return QuestionSet;
