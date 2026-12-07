@@ -3,6 +3,7 @@ const morgan = require('morgan');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
+const YAML = require('yaml');
 const swaggerUi = require('swagger-ui-express');
 const { sequelize } = require('./models');
 const indexRouter = require('./routes/index');
@@ -30,10 +31,7 @@ app.use(morgan('dev'));
 app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
 // ---------- OpenAPI + Swagger (M) ----------
-let openapi = { openapi: '3.0.3', info: { title: 'Tower Conquest API', version: '1.0.0' }, paths: {} };
-try {
-  openapi = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'openapi.json'), 'utf8'));
-} catch (e) {}
+const openapi = YAML.parse(fs.readFileSync(path.join(__dirname, 'docs', 'openapi.yaml'), 'utf8'));
 app.get('/openapi.json', (req, res) => res.json(openapi));
 app.get('/api/v1/openapi.json', (req, res) => res.json(openapi));
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapi));
