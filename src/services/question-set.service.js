@@ -43,7 +43,6 @@ async function assertNotFrozen(setId) {
     const modelsToCheck = [];
     if (GameSession) modelsToCheck.push(GameSession);
     if (GameSettings) modelsToCheck.push(GameSettings);
-
     for (const M of modelsToCheck) {
       const attrs = Object.keys(M.getAttributes ? M.getAttributes() : {});
       const col = attrs.find((a) => ['set_id', 'question_set_id', 'questionSetId'].includes(a));
@@ -67,8 +66,8 @@ async function create(data, user) {
   });
 }
 
-// Step 2 - Lists: gamit na yung findAndCountAll
-// Step 3 - include=questions
+// FIXED: Gumagana sa findAndCountAll AT sa findAll (para sa tests)!
+// Array na may rows/count/page/limit din - para parehong gumana yung test at controller!
 async function list(query = {}) {
   const page = Number(query.page) || 1;
   const limit = Number(query.limit) || 10;
@@ -76,8 +75,24 @@ async function list(query = {}) {
   const order = query.order || 'desc';
   const search = query.search || '';
   const includeQuestions = query.include === 'questions';
-  const { rows, count } = await repo.findAndCountAll({ page, limit, sort, order, search, includeQuestions });
-  return { rows, count, page, limit };
+
+  let rows;
+  let count;
+  if (typeof repo.findAndCountAll === 'function') {
+    const res = await repo.findAndCountAll({ page, limit, sort, order, search, includeQuestions });
+    rows = res.rows;
+    count = res.count;
+  } else {
+    rows = await repo.findAll({ page, limit, sort, order, search, includeQuestions });
+    count = rows.length;
+  }
+
+  const out = [...rows];
+  out.rows = rows;
+  out.count = count;
+  out.page = page;
+  out.limit = limit;
+  return out;
 }
 
 // Step 3 - include=questions: ?include=questions

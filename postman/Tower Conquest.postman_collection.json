@@ -44,21 +44,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/login",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "login"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/login"
               },
               "response": []
             },
@@ -93,21 +79,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/login",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "login"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/login"
               },
               "response": []
             },
@@ -142,21 +114,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/login",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "login"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/login"
               },
               "response": []
             }
@@ -190,21 +148,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/register",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "register"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/register"
               },
               "response": []
             },
@@ -227,28 +171,14 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\r\n  \"school_id\": \"2024-9999\",\r\n  \"full_name\": \"Sneaky Admin\",\r\n  \"email\": \"sneaky8889@sorsu.edu.ph\",\r\n  \"password\": \"password123!\",\r\n  \"role\": \"ADMIN\"\r\n}",
+                  "raw": "{\n  \"school_id\": \"2024-9998\",\n  \"full_name\": \"Sneaky Admin\",\n  \"email\": \"sneaky9998@sorsu.edu.ph\",\n  \"password\": \"password123!\",\n  \"role\": \"ADMIN\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/register",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "register"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/register"
               },
               "response": []
             },
@@ -277,21 +207,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/register",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "register"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/register"
               },
               "response": []
             },
@@ -321,21 +237,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/login",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "login"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/login"
               },
               "response": []
             },
@@ -364,21 +266,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/login",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "login"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/login"
               },
               "response": []
             },
@@ -417,21 +305,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/me",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "me"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/me"
               },
               "response": []
             },
@@ -463,21 +337,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/me",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "me"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/me"
               },
               "response": []
             },
@@ -514,21 +374,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/me",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "me"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/me"
               },
               "response": []
             },
@@ -567,21 +413,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/me",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "me"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/me"
               },
               "response": []
             },
@@ -620,20 +452,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/users",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "users"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/users"
               },
               "response": []
             },
@@ -656,7 +475,7 @@
                   "bearer": [
                     {
                       "key": "token",
-                      "value": "{{json_web_token_16v1}}",
+                      "value": "{{adminToken}}",
                       "type": "string"
                     }
                   ]
@@ -672,20 +491,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/users",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "users"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/users"
               },
               "response": []
             },
@@ -708,7 +514,7 @@
                   "bearer": [
                     {
                       "key": "token",
-                      "value": "{{json_web_token_16v1}}",
+                      "value": "{{adminToken}}",
                       "type": "string"
                     }
                   ]
@@ -724,20 +530,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/users",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "users"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/users"
               },
               "response": []
             },
@@ -760,28 +553,14 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\r\n  \"school_id\": \"2024-9999\",\r\n  \"full_name\": \"Test Register\",\r\n  \"email\": \"test8888@sorsu.edu.ph\",\r\n  \"password\": \"password123!\"\r\n}",
+                  "raw": "{\n  \"school_id\": \"2024-9997\",\n  \"full_name\": \"Test Register\",\n  \"email\": \"test9997@sorsu.edu.ph\",\n  \"password\": \"password123!\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/register",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "register"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/register"
               },
               "response": []
             }
@@ -814,22 +593,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/users/user1/role",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "users",
-                    "user1",
-                    "role"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/users/user1/role"
               },
               "response": []
             },
@@ -857,22 +621,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/users/user1/role",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "users",
-                    "user1",
-                    "role"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/users/user1/role"
               },
               "response": []
             },
@@ -893,22 +642,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/users/user1/role",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "users",
-                    "user1",
-                    "role"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/users/user1/role"
               },
               "response": []
             },
@@ -936,22 +670,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/users/user1/role",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "users",
-                    "user1",
-                    "role"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/users/user1/role"
               },
               "response": []
             },
@@ -979,22 +698,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/users/user1/role",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "users",
-                    "user1",
-                    "role"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/users/user1/role"
               },
               "response": []
             },
@@ -1022,22 +726,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/users/user2/role",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "users",
-                    "user2",
-                    "role"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/users/user2/role"
               },
               "response": []
             },
@@ -1065,22 +754,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/users/user2/role",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "users",
-                    "user2",
-                    "role"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/users/user2/role"
               },
               "response": []
             },
@@ -1108,22 +782,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/users/user1/role",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "users",
-                    "user1",
-                    "role"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/users/user1/role"
               },
               "response": []
             },
@@ -1151,22 +810,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/users/user1/role",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "users",
-                    "user1",
-                    "role"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/users/user1/role"
               },
               "response": []
             },
@@ -1194,22 +838,7 @@
                     }
                   }
                 },
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/users/doesnotexist123/role",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "users",
-                    "doesnotexist123",
-                    "role"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/users/doesnotexist123/role"
               },
               "response": []
             }
@@ -1233,21 +862,7 @@
                 },
                 "method": "GET",
                 "header": [],
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/me",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "me"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/me"
               },
               "response": []
             },
@@ -1266,21 +881,7 @@
                 },
                 "method": "GET",
                 "header": [],
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/me",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "me"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/me"
               },
               "response": []
             },
@@ -1299,21 +900,7 @@
                 },
                 "method": "GET",
                 "header": [],
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/me",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "me"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/me"
               },
               "response": []
             },
@@ -1325,21 +912,7 @@
                 },
                 "method": "GET",
                 "header": [],
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/me",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "me"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/me"
               },
               "response": []
             },
@@ -1358,21 +931,7 @@
                 },
                 "method": "GET",
                 "header": [],
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/me",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "me"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/me"
               },
               "response": []
             },
@@ -1391,21 +950,7 @@
                 },
                 "method": "POST",
                 "header": [],
-                "url": {
-                  "raw": "http://localhost:3001/api/v1/auth/me",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "3001",
-                  "path": [
-                    "api",
-                    "v1",
-                    "auth",
-                    "me"
-                  ],
-                  "query": []
-                }
+                "url": "{{baseUrl}}/auth/me"
               },
               "response": []
             }
@@ -1430,21 +975,7 @@
                 }
               }
             },
-            "url": {
-              "raw": "http://localhost:3001/api/v1/auth/login",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "3001",
-              "path": [
-                "api",
-                "v1",
-                "auth",
-                "login"
-              ],
-              "query": []
-            }
+            "url": "{{baseUrl}}/auth/login"
           },
           "response": []
         },
@@ -1463,29 +994,7 @@
             },
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets?page=2&limit=10",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "3001",
-              "path": [
-                "api",
-                "v1",
-                "question-sets"
-              ],
-              "query": [
-                {
-                  "key": "page",
-                  "value": "2"
-                },
-                {
-                  "key": "limit",
-                  "value": "10"
-                }
-              ]
-            }
+            "url": "{{baseUrl}}/question-sets?page=2&limit=10"
           },
           "response": []
         },
@@ -1504,25 +1013,7 @@
             },
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets?q=zzzzzzwalangganito",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "3001",
-              "path": [
-                "api",
-                "v1",
-                "question-sets"
-              ],
-              "query": [
-                {
-                  "key": "q",
-                  "value": "zzzzzzwalangganito"
-                }
-              ]
-            }
+            "url": "{{baseUrl}}/question-sets?q=zzzzzzwalangganito"
           },
           "response": []
         },
@@ -1541,25 +1032,7 @@
             },
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets?sort=hacker_column",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "3001",
-              "path": [
-                "api",
-                "v1",
-                "question-sets"
-              ],
-              "query": [
-                {
-                  "key": "sort",
-                  "value": "hacker_column"
-                }
-              ]
-            }
+            "url": "{{baseUrl}}/question-sets?sort=hacker_column"
           },
           "response": []
         },
@@ -1578,26 +1051,7 @@
             },
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/1?include=questions",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "3001",
-              "path": [
-                "api",
-                "v1",
-                "question-sets",
-                "1"
-              ],
-              "query": [
-                {
-                  "key": "include",
-                  "value": "questions"
-                }
-              ]
-            }
+            "url": "{{baseUrl}}/question-sets/1?include=questions"
           },
           "response": []
         },
@@ -1625,22 +1079,7 @@
                 }
               }
             },
-            "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/2/questions",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "3001",
-              "path": [
-                "api",
-                "v1",
-                "question-sets",
-                "2",
-                "questions"
-              ],
-              "query": []
-            }
+            "url": "{{baseUrl}}/question-sets/2/questions"
           },
           "response": []
         },
@@ -1668,22 +1107,7 @@
                 }
               }
             },
-            "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/2/questions",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "3001",
-              "path": [
-                "api",
-                "v1",
-                "question-sets",
-                "2",
-                "questions"
-              ],
-              "query": []
-            }
+            "url": "{{baseUrl}}/question-sets/2/questions"
           },
           "response": []
         },
@@ -1702,22 +1126,7 @@
             },
             "method": "POST",
             "header": [],
-            "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/2/questions",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "3001",
-              "path": [
-                "api",
-                "v1",
-                "question-sets",
-                "2",
-                "questions"
-              ],
-              "query": []
-            }
+            "url": "{{baseUrl}}/question-sets/2/questions"
           },
           "response": []
         },
@@ -1745,21 +1154,7 @@
                 }
               }
             },
-            "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/1",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "3001",
-              "path": [
-                "api",
-                "v1",
-                "question-sets",
-                "1"
-              ],
-              "query": []
-            }
+            "url": "{{baseUrl}}/question-sets/1"
           },
           "response": []
         },
@@ -1790,22 +1185,7 @@
                 }
               ]
             },
-            "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/2/cover",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "3001",
-              "path": [
-                "api",
-                "v1",
-                "question-sets",
-                "2",
-                "cover"
-              ],
-              "query": []
-            }
+            "url": "{{baseUrl}}/question-sets/2/cover"
           },
           "response": []
         },
@@ -1836,22 +1216,7 @@
                 }
               ]
             },
-            "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/2/cover",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "3001",
-              "path": [
-                "api",
-                "v1",
-                "question-sets",
-                "2",
-                "cover"
-              ],
-              "query": []
-            }
+            "url": "{{baseUrl}}/question-sets/2/cover"
           },
           "response": []
         },
@@ -1882,24 +1247,28 @@
                 }
               ]
             },
-            "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/2/cover",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "3001",
-              "path": [
-                "api",
-                "v1",
-                "question-sets",
-                "2",
-                "cover"
-              ],
-              "query": []
-            }
+            "url": "{{baseUrl}}/question-sets/2/cover"
           },
           "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check - Extra",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200\", () => pm.response.to.have.status(200));"
+            ]
+          }
         }
       ]
     }

@@ -1,4 +1,5 @@
 'use strict';
+
 module.exports = {
   async up(q) {
     await q.sequelize.query(`DELETE FROM session_answers`);
@@ -13,13 +14,13 @@ module.exports = {
 
     const [users] = await q.sequelize.query(`SELECT id FROM users ORDER BY id LIMIT 3`);
 
-    // MIGRATION: text, hindi prompt!
+    // FIXED: prompt, hindi text. Walang base_points / time_limit_ms sa table.
     const [qr] = await q.sequelize.query(
-      `INSERT INTO questions (set_id, position, text, base_points, time_limit_ms, created_at, updated_at) VALUES (${setId}, 1, 'What is the main theme of Florante at Laura?', 1000, 20000, NOW(), NOW()) RETURNING question_id`
+      `INSERT INTO questions (set_id, position, prompt, created_at, updated_at) VALUES (${setId}, 1, 'What is the main theme of Florante at Laura?', NOW(), NOW()) RETURNING question_id`
     );
     const qId = qr[0].question_id;
 
-    // MIGRATION: walang position sa choices!
+    // Choices: text at is_correct lang, walang position
     const [cr] = await q.sequelize.query(
       `INSERT INTO choices (question_id, text, is_correct, created_at, updated_at) VALUES (${qId}, 'Love and Justice', true, NOW(), NOW()), (${qId}, 'War and Peace', false, NOW(), NOW()) RETURNING choice_id`
     );
@@ -29,6 +30,7 @@ module.exports = {
       `INSERT INTO session_answers (game_session_id, player_id, question_id, choice_id, is_correct, points, elapsed_ms, created_at) VALUES (${sessionId}, ${users[0].id}, ${qId}, ${correctChoiceId}, true, 1000, 5000, NOW()), (${sessionId}, ${users[1].id}, ${qId}, ${correctChoiceId}, true, 900, 6000, NOW()), (${sessionId}, ${users[2].id}, ${qId}, ${correctChoiceId}, true, 800, 7000, NOW())`
     );
   },
+
   async down(q) {
     await q.sequelize.query(`DELETE FROM session_answers`);
     await q.sequelize.query(`DELETE FROM choices`);

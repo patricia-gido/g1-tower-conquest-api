@@ -1,6 +1,7 @@
 # Data Dictionary - Tower Conquest
 
 ## users
+
 | Column | Type | Description |
 | --- | --- | --- |
 | user_id | UUID | Primary key |
@@ -14,6 +15,7 @@
 | updated_at | TIMESTAMP | Updated time |
 
 ## game_sessions
+
 | Column | Type | Description |
 | --- | --- | --- |
 | session_id | UUID | Primary key |
@@ -23,6 +25,7 @@
 | created_at | TIMESTAMP | Created time |
 
 ## game_settings
+
 | Column | Type | Description |
 | --- | --- | --- |
 | setting_id | UUID | Primary key |
@@ -31,6 +34,7 @@
 | value | VARCHAR | Setting value |
 
 ## leaderboard
+
 | Column | Type | Description |
 | --- | --- | --- |
 | leaderboard_id | UUID | Primary key |
@@ -41,6 +45,7 @@
 | finished_at | TIMESTAMP | Finish time |
 
 ## question_sets
+
 | Column | Type | Description |
 | --- | --- | --- |
 | question_set_id | UUID | Primary key |
@@ -51,6 +56,7 @@
 | created_at | TIMESTAMP | Created time |
 
 ### questions
+
 | Column | Type | Notes |
 | --- | --- | --- |
 | question_id | INTEGER PK | Auto-increment |
@@ -59,6 +65,7 @@
 | position | INTEGER | Order in set |
 
 ### choices
+
 | Column | Type | Notes |
 | --- | --- | --- |
 | choice_id | INTEGER PK | Auto-increment |
@@ -66,3 +73,17 @@
 | text | STRING(500) | Choice text |
 | is_correct | BOOLEAN | True if correct answer |
 | position | INTEGER | Order |
+
+## session_answers
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | INTEGER PK | Auto-increment |
+| game_session_id | INTEGER FK | References game_sessions.id |
+| player_id | INTEGER FK | References users.id |
+| question_id | INTEGER FK | References questions.question_id |
+| choice_id | INTEGER FK | References choices.choice_id |
+| is_correct | BOOLEAN | True if answer was correct |
+| points | INTEGER | Points earned for this answer |
+| elapsed_ms | INTEGER | Time taken to answer in ms |
+| created_at | TIMESTAMP | When answer was submitted |

@@ -22,7 +22,9 @@ async function login(req, res, next) {
 // Kaya nag-crash yung auth.routes.js:9 mo!
 async function me(req, res, next) {
   try {
-    const userId = req.user?.id ?? req.user?.user_id;
+    // FIXED: Yung token mo, sub lang yung meron, hindi id o user_id!
+    // Kaya undefined yung userId dati, kaya nag-401!
+    const userId = req.user?.id ?? req.user?.user_id ?? req.user?.sub;
     const result = await authService.getMe(userId);
     return res.json(result);
   } catch (e) {
