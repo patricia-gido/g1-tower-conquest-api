@@ -4,18 +4,18 @@ const { envelope } = require('../utils/paginate');
 function handleError(err, res) {
   console.error('LIST ERROR:', err);
   if (err.status === 404) {
-    return res.status(404).json({ code: err.code || 'NOT_FOUND', message: err.message });
+    return res.status(404).json({ error: { code: err.code || 'NOT_FOUND', message: err.message } });
   }
   if (err.status === 403) {
-    return res.status(403).json({ code: err.code || 'FORBIDDEN', message: err.message });
+    return res.status(403).json({ error: { code: err.code || 'FORBIDDEN', message: err.message } });
   }
   if (err.status === 409) {
-    return res.status(409).json({ code: err.code || 'CONFLICT', message: err.message });
+    return res.status(409).json({ error: { code: err.code || 'CONFLICT', message: err.message } });
   }
   if (err.status === 400) {
-    return res.status(400).json({ code: err.code || 'BAD_REQUEST', message: err.message });
+    return res.status(400).json({ error: { code: err.code || 'BAD_REQUEST', message: err.message } });
   }
-  return res.status(500).json({ code: 'INTERNAL_ERROR', message: 'Internal server error' });
+  return res.status(500).json({ error: { code: 'INTERNAL_ERROR', message: 'Internal server error' } });
 }
 
 async function create(req, res) {
@@ -72,7 +72,7 @@ async function uploadCover(req, res) {
   try {
     const row = await service.get(req.params.id);
     if (!req.file) {
-      return res.status(400).json({ code: 'NO_FILE', message: 'No cover file uploaded' });
+      return res.status(400).json({ error: { code: 'NO_FILE', message: 'No cover file uploaded' } });
     }
     row.picture = `/uploads/${req.file.filename}`;
     await row.save();
