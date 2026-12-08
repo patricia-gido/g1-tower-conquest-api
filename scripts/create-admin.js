@@ -32,7 +32,12 @@ async function main() {
 
 main()
   .catch((error) => {
-    console.error('create-admin failed:', error.message);
-    process.exitCode = 1;
+    console.error('create-admin failed:', error);
+    console.error('create-admin failed message:', error && error.message);
+    console.error('create-admin failed stack:', error && error.stack);
+    console.error('create-admin failed errors:', error && error.errors);
+    console.error('create-admin failed parent:', error && error.parent);
+    // Huwag patayin yung server kahit mag-fail si create-admin.
+    // Importante na tumakbo pa rin si server.js.
   })
   .finally(() => sequelize.close());
