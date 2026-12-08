@@ -1,61 +1,38 @@
 {
   "name": "g1-tower-conquest-api",
   "version": "1.0.0",
-  "description": "My build for Bibliopolis: Tower Conquest, a tactical multiplayer quiz game for CS 313",
+  "description": "Tower Conquest API",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "start:render": "sequelize-cli db:migrate && node scripts/create-admin.js && node src/server.js",
-    "dev": "node --watch src/server.js",
-    "db:create": "sequelize-cli db:create",
-    "db:migrate": "sequelize-cli db:migrate",
-    "db:migrate:status": "sequelize-cli db:migrate:status",
-    "db:migrate:undo": "sequelize-cli db:migrate:undo",
-    "db:seed": "sequelize-cli db:seed:all",
-    "db:seed:undo": "sequelize-cli db:seed:undo:all",
-    "db:reset": "node scripts/db-wipe.js && sequelize-cli db:migrate && sequelize-cli db:seed:all",
-    "db:check": "node scripts/db-check.js",
-    "check": "node scripts/ci-check.js",
-    "test": "jest --runInBand",
-    "test:coverage": "jest --runInBand --coverage"
+    "start:render": "sequelize-cli db:migrate && node scripts/create-admin.js; node src/server.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "migrate": "sequelize-cli db:migrate",
+    "migrate:undo": "sequelize-cli db:migrate:undo",
+    "seed": "sequelize-cli db:seed:all"
   },
-  "engines": {
-    "node": ">=22"
-  },
-  "author": "Patricia Gido",
-  "license": "ISC",
   "dependencies": {
-    "bcrypt": "^6.0.0",
-    "bcryptjs": "^3.0.3",
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.7",
-    "express": "^5.3.0",
-    "express-validator": "^7.3.2",
-    "helmet": "^8.3.0",
-    "jsonwebtoken": "^9.0.3",
-    "knex": "^3.3.0",
-    "morgan": "^1.12.1",
-    "multer": "^2.5.0",
-    "pg": "^8.23.1",
+    "bcrypt": "^5.1.1",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-validator": "^7.2.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "knex": "^3.1.0",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.12.0",
     "pg-hstore": "^2.3.4",
     "sequelize": "^6.37.8",
+    "sequelize-cli": "^6.6.5",
     "swagger-ui-express": "^5.0.1",
-    "yaml": "^2.9.1",
-    "sequelize-cli": "^6.6.5"
+    "yaml": "^2.5.0"
   },
   "devDependencies": {
-    "jest": "^30.5.2",
-    "supertest": "^7.3.2"
-  },
-  "allowScripts": {
-    "bcrypt@6.0.0": true
-  },
-  "jest": {
-    "testEnvironment": "node",
-    "globalSetup": "./tests/setup/global-setup.js",
-    "collectCoverageFrom": [
-      "src/**/*.js",
-      "src/server.js"
-    ]
+    "jest": "^29.7.0",
+    "supertest": "^6.3.4"
   }
 }
