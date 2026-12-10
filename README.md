@@ -1,6 +1,7 @@
 # Tower Conquest API
 
-Backend API for **Tower Conquest**, a tournament game for the SorSU Bulan Campus library. CS 313 Software Engineering 1, A.Y. 2026-2027.
+Backend API for **Tower Conquest**, a tournament game for the SorSU Bulan Campus library.
+CS 313 Software Engineering 1, A.Y. 2026-2027.
 
 - Developer: Patricia Gido (patricia-gido), BSCS 3-2
 - Group and game concept: G10 - Tower Conquest
@@ -12,6 +13,19 @@ Live API: https://g1-tower-conquest-api-1.onrender.com/api/v1
 [Live API](https://img.shields.io/badge/Live%20API-Check%20Health-brightgreen)
 
 📄 [API Documentation (Swagger)](https://g1-tower-conquest-api-1.onrender.com/api/v1/docs/)
+
+## 📁 SE1 Portfolio
+
+Full portfolio for CS 313 Software Engineering 1:
+
+- [Data Dictionary](docs/data-dictionary.md)
+- [API Reference](docs/api-reference.md)
+- [Technical Spec](docs/technical-spec.md)
+- [User Guide](docs/user-guide.md)
+- [Development Journey](docs/development-journey.md)
+- [SE2 Handoff](docs/se2-handoff.md)
+- [Changelog](CHANGELOG.md)
+- [Diagrams](docs/diagrams/README.md)
 
 ## Tech stack
 

@@ -1,89 +1,67 @@
-# Data Dictionary - Tower Conquest
+# Data Dictionary
 
-## users
+Generated from Sequelize models. Do not edit the tables by hand - edit the model, then run `npm run docs:dictionary` again.
 
-| Column | Type | Description |
-| --- | --- | --- |
-| user_id | UUID | Primary key |
-| school_id | VARCHAR | Unique school ID, used for login |
-| username | VARCHAR | Display username |
-| full_name | VARCHAR | Full name |
-| email | VARCHAR | Email address |
-| password_hash | VARCHAR | bcrypt hash of password |
-| role | VARCHAR | PLAYER, HOST, ADMIN |
-| created_at | TIMESTAMP | Created time |
-| updated_at | TIMESTAMP | Updated time |
+> You write one clear description per table and column. Running it again keeps your words.
 
-## game_sessions
+## choice
+
+One answer option for a question. Each question has multiple choices, but only one is correct.
 
 | Column | Type | Description |
-| --- | --- | --- |
-| session_id | UUID | Primary key |
-| code | VARCHAR | Join code, e.g. 123456 |
-| status | VARCHAR | WAITING, ACTIVE, FINISHED |
-| question_set_id | UUID | FK to question_sets |
-| created_at | TIMESTAMP | Created time |
+|---|---|---|
+| choice_id | INTEGER | Primary key for the choice |
+| question_id | INTEGER | Foreign key to the question this choice belongs to |
+| text | STRING | The answer text shown to the player |
+| is_correct | BOOLEAN | True if this is the correct answer, false otherwise |
+| position | INTEGER | Order of the choice in the question, from 1 to 4 |
 
-## game_settings
+## game-session
 
-| Column | Type | Description |
-| --- | --- | --- |
-| setting_id | UUID | Primary key |
-| session_id | UUID | FK to game_sessions |
-| key | VARCHAR | Setting key |
-| value | VARCHAR | Setting value |
-
-## leaderboard
+One live Tower Conquest game session created by a host. Players join using the PIN.
 
 | Column | Type | Description |
-| --- | --- | --- |
-| leaderboard_id | UUID | Primary key |
-| session_id | UUID | FK to game_sessions |
-| user_id | UUID | FK to users, UNIQUE per session |
-| score | INTEGER | Final score |
-| status | VARCHAR | COMPLETED, PLAYING, LEFT |
-| finished_at | TIMESTAMP | Finish time |
+|---|---|---|
+| id | INTEGER | Primary key for the game session |
+| join_pin | STRING | 6-digit PIN players use to join the session |
+| question_set_id | INTEGER | Foreign key to the question set used in this session |
+| started_at | DATE | When the host started the game |
+| ended_at | DATE | When the game ended, null if still ongoing |
 
-## question_sets
+## question-set
+
+A collection of questions created by a host for one subject or topic.
 
 | Column | Type | Description |
-| --- | --- | --- |
-| question_set_id | UUID | Primary key |
-| title | VARCHAR | Title |
-| subject | VARCHAR | Subject |
-| is_public | BOOLEAN | Public or private |
-| owner_id | UUID | FK to users |
-| created_at | TIMESTAMP | Created time |
+|---|---|---|
+| set_id | INTEGER | Primary key for the question set |
+| host_id | INTEGER | Foreign key to the user who created this set |
+| title | STRING | Title of the question set, e.g. "Science Quiz 1" |
+| subject | STRING | Subject or category of the set, e.g. "Science", "Math" |
+| is_public | BOOLEAN | True if other hosts can see and use this set |
+| picture | STRING | URL or file path of the cover image for the set |
 
-### questions
+## question
 
-| Column | Type | Notes |
-| --- | --- | --- |
-| question_id | INTEGER PK | Auto-increment |
-| set_id | INTEGER FK | References question_sets.set_id |
-| prompt | STRING(1000) | Question text |
-| position | INTEGER | Order in set |
+One quiz question inside a question set. Each question has a prompt and multiple choices.
 
-### choices
+| Column | Type | Description |
+|---|---|---|
+| question_id | INTEGER | Primary key for the question |
+| set_id | INTEGER | Foreign key to the question set this question belongs to |
+| prompt | STRING | The question text shown to the player |
+| position | INTEGER | Order of the question inside the set |
 
-| Column | Type | Notes |
-| --- | --- | --- |
-| choice_id | INTEGER PK | Auto-increment |
-| question_id | INTEGER FK | References questions.question_id |
-| text | STRING(500) | Choice text |
-| is_correct | BOOLEAN | True if correct answer |
-| position | INTEGER | Order |
+## user
 
-## session_answers
+A registered user of Bibliopolis: Tower Conquest. Can be a player, host, or admin.
 
-| Column | Type | Notes |
-| --- | --- | --- |
-| id | INTEGER PK | Auto-increment |
-| game_session_id | INTEGER FK | References game_sessions.id |
-| player_id | INTEGER FK | References users.id |
-| question_id | INTEGER FK | References questions.question_id |
-| choice_id | INTEGER FK | References choices.choice_id |
-| is_correct | BOOLEAN | True if answer was correct |
-| points | INTEGER | Points earned for this answer |
-| elapsed_ms | INTEGER | Time taken to answer in ms |
-| created_at | TIMESTAMP | When answer was submitted |
+| Column | Type | Description |
+|---|---|---|
+| user_id | UUID | Primary key for the user, generated as UUID |
+| school_id | STRING | School ID number of the student or teacher |
+| username | STRING | Unique username used for login |
+| full_name | STRING | Full name of the user |
+| email | STRING | Unique email address of the user |
+| role | STRING | Role of the user: player, host, or admin |
+| password_hash | STRING | Hashed password, never store plain text password |
